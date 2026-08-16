@@ -184,11 +184,7 @@
                                         </td>
                                         <td class="text-end">
                                             <span class="order-item-price-display">
-                                                @if(isset($order->currency))
-                                                    {{ $order->currency->formatPrice($orderProduct->price) }}
-                                                @else
-                                                    {{ number_format($orderProduct->price, 2) }}
-                                                @endif
+                                                {{ $order->currency->formatPriceFromBase($orderProduct->price) }}
                                             </span>
                                             <input 
                                                 type="hidden"
@@ -199,7 +195,7 @@
                                         </td>
                                         <td class="text-end">
                                             <span class="order-item-total-display">
-                                                {{ number_format($orderProduct->total, 2) }}
+                                                 {{ $order->currency->formatPriceFromBase($orderProduct->total) }}
                                             </span>
                                             <input 
                                                 type="hidden"
@@ -239,7 +235,7 @@
                                         </span>
                                     </td>
                                 </tr>
-                                <tr id="order-summary-shipping-row" class="d-none" data-shipping-amount="{{ isset($order) ? $order->shipping_cost : 0 }}">
+                                <tr id="order-summary-shipping-row" class="d-none" data-shipping-amount="{{ isset($order) ? $order->currency->formatPriceFromBase($order->shipping_cost) : 0 }}">
                                     <td class="text-end fw-bold">
                                         <span id="order-summary-shipping-label">
                                             {{ isset($order) ? ($order->shipping_method['name'] ?? '') : '' }}
@@ -266,13 +262,13 @@
                                 type="hidden"
                                 name="subtotal"
                                 id="order-subtotal-input"
-                                value="{{ isset($order) ? $order->subtotal : 0 }}"
+                                value="{{ isset($order) ? $order->currency->formatPriceFromBase($order->subtotal) : 0 }}"
                             >
                             <input 
                                 type="hidden"
                                 name="total"
                                 id="order-total-input"
-                                value="{{ isset($order) ? $order->total : 0 }}"
+                                value="{{ isset($order) ? $order->currency->formatPriceFromBase($order->total) : 0 }}"
                             >
                         </div>
                     </div>
