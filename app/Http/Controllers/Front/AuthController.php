@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Front;
 
+use App\Events\CustomerRegistered;
 use App\Http\Controllers\FrontController;
 use App\Http\Requests\Front\LoginRequest;
 use App\Http\Requests\Front\RegisterRequest;
@@ -109,6 +110,7 @@ class AuthController extends FrontController
         Auth::guard('web')->login($customer);
 
         $this->clearCheckoutSession();
+        CustomerRegistered::dispatch($customer, app()->getLocale());
 
         return redirect()->route('front.home', ['lang' => $this->context->language->code])
             ->with('status', __('front/auth.registered'));

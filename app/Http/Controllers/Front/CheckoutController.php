@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Front;
 
 use App\DTO\OrderFromCheckoutData;
+use App\Events\CustomerRegistered;
 use App\Enums\CheckoutStep;
 use App\Http\Controllers\FrontController;
 use App\Http\Requests\Front\Checkout\CheckoutAddCustomerAddressRequest;
@@ -417,6 +418,8 @@ class CheckoutController extends FrontController
         $request->session()->put('shipping_address', $address->toCheckoutSessionArray());
         $request->session()->forget(['shipping_method', 'payment_method']);
         $request->session()->put('checkout_step', CheckoutStep::Delivery->value);
+
+        CustomerRegistered::dispatch($customer, app()->getLocale());
     }
 
     /**
